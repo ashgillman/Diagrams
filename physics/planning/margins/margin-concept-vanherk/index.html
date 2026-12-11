@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive illustration of the van Herk radiotherapy margin recipe.">
+  <title>The van Herk margin recipe</title>
+  <link rel="stylesheet" href="../margin-concept/diagram.css">
+  <link rel="stylesheet" href="./vanherk.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Diagrams"><a href="../../../../">← Diagrams</a><a href="../margin-concept/">The margin concept →</a></nav>
+    <h1>The van Herk margin recipe</h1>
+    <p class="intro">In the original model, the CTV receives at least 95% of the nominal dose at its coldest point for 90% of patients.</p>
+    <div class="explorer">
+      <form aria-label="Margin inputs">
+        <label for="preset">Example</label>
+        <select id="preset">
+          <optgroup label="Published prostate examples">
+            <option value="figure-6" selected>Isotropic example (Fig. 6)</option>
+            <option value="prostate-lr">Left–right (Table 1)</option>
+            <option value="prostate-si">Superior–inferior (Table 1)</option>
+            <option value="prostate-si-apex">Superior–inferior, apex and seminal vesicles (Table 1)</option>
+            <option value="prostate-ap">Anterior–posterior (Table 1)</option>
+          </optgroup>
+          <optgroup label="Illustrative comparisons">
+            <option value="bias">Common +2 mm bias</option>
+            <option value="random">Random variation only</option>
+          </optgroup>
+          <option value="custom" disabled>Custom</option>
+        </select>
+        <p class="example-note" id="example-note">Published isotropic example, Fig. 6.</p>
+        <fieldset>
+          <legend>Geometric standard deviations in mm</legend>
+          <div class="components">
+            <span></span><span>Systematic</span><span>Random</span>
+            <span id="setup-label">Combined</span>
+            <input type="number" id="s-setup" aria-label="Combined systematic SD in mm" min="0" max="15" step="0.1" value="3.9" required>
+            <input type="number" id="r-setup" aria-label="Combined random SD in mm" min="0" max="15" step="0.1" value="2.6" required>
+            <span class="component-row" id="motion-row" hidden>
+              <span>Organ motion</span>
+              <input type="number" id="s-motion" aria-label="Organ motion systematic SD in mm" min="0" max="15" step="0.1" value="0" required>
+              <input type="number" id="r-motion" aria-label="Organ motion random SD in mm" min="0" max="15" step="0.1" value="0" required>
+            </span>
+            <span class="component-row" id="delineation-row" hidden>
+              <span>Delineation</span>
+              <input type="number" id="s-delineation" aria-label="Delineation systematic SD in mm" min="0" max="15" step="0.1" value="0" required>
+              <span aria-label="No random delineation term">—</span>
+            </span>
+          </div>
+          <div class="totals">
+            <span>Σ² <output id="systematic-variance"></output> mm²</span>
+            <span>σ² <output id="random-variance"></output> mm²</span>
+          </div>
+          <p class="hint">Combined SDs <output id="combined-sds"></output>.</p>
+          <p class="hint">Independent components add as variances (SD squared). Σ is the spread of patient means, and σ describes variation around each patient’s mean.</p>
+        </fieldset>
+        <div class="other-inputs">
+          <label for="penumbra">Penumbra SD, σ<sub>p</sub> (mm)</label>
+          <input type="number" id="penumbra" min="0" max="12" step="0.1" value="3.2" required>
+          <label for="bias">Mean target bias, <var>b</var> (mm)</label>
+          <input type="number" id="bias" min="-15" max="15" step="0.1" value="0" required>
+        </div>
+        <p class="hint" id="penumbra-result"></p>
+        <p class="hint">Positive bias shifts the mean target position towards the + side of the axis shown.</p>
+        <p class="input-error" id="input-error" role="status" hidden>Enter values within the input ranges to update the plots.</p>
+      </form>
+      <section class="result" aria-labelledby="result-title">
+        <h2 id="result-title">Margin for a centred population</h2>
+        <p class="value"><output id="margin">11.26</output> <span>mm</span></p>
+        <div id="contributions" class="contributions" aria-hidden="true"><span id="systematic-bar"></span><span id="blur-bar"></span></div>
+        <dl class="breakdown">
+          <div><dt><i class="key systematic"></i> Systematic shift <span>2.5Σ</span></dt><dd id="systematic-margin"></dd></div>
+          <div><dt><i class="key blur"></i> Random blurring <span>1.64(√(σ² + σ<sub>p</sub>²) − σ<sub>p</sub>)</span></dt><dd id="blur-margin"></dd></div>
+        </dl>
+        <p class="comparison" id="comparison"></p>
+        <div class="bias-result">
+          <h3>Margins with the mean bias left in place</h3>
+          <div class="edges">
+            <div><span>− side</span><strong id="negative-side"></strong></div>
+            <div><span>+ side</span><strong id="positive-side"></strong></div>
+          </div>
+          <p>Shift the centred margin by <var>b</var> along this one axis. A bias moves the population centre while Σ measures its spread. The display floors directional expansions at zero.</p>
+        </div>
+      </section>
+    </div>
+    <div class="plots">
+      <figure>
+        <h2>Patient mean positions</h2>
+        <svg id="means-plot" viewBox="0 0 440 225" role="img" aria-label="Distribution of patient means along the axis shown"></svg>
+        <figcaption>The peak moves with <var>b</var>. The width follows Σ. This plot shows one axis through the population distribution. The factor 2.5 in the recipe comes from the 3D model.</figcaption>
+      </figure>
+      <figure>
+        <h2>Random variation blurs the dose edge</h2>
+        <svg id="dose-plot" viewBox="0 0 440 225" role="img" aria-label="Planned and blurred dose edges showing the retreat of the 95 percent dose level"></svg>
+        <figcaption><i class="key planned"></i> Planned penumbra <i class="key blur spaced"></i> After random blurring. The 50% crossings coincide in this Gaussian edge model.</figcaption>
+      </figure>
+    </div>
+    <details>
+      <summary>Source and model assumptions</summary>
+      <p>van Herk, Remeijer, Rasch and Lebesque, <cite>Int J Radiat Oncol Biol Phys</cite> 47(4), 1121–1135 (2000). <a href="https://doi.org/10.1016/S0360-3016(00)00518-6">Original article</a>. Eq. 11 gives the penumbra-dependent recipe. Eq. 12 and Table 3 give the approximation for σ<sub>p</sub> = 3.2 mm, over random SDs of about 0–5 mm. At σ<sub>p</sub> = 3.2 mm the planned distance from the 50% to 95% edge is about 5.25 mm.</p>
+      <p>Table 1 gives component SDs in prostate examples from the authors’ institution. Fig. 6 uses rounded isotropic SDs of 3.9 mm systematic and 2.6 mm random and illustrates four different applied margins. The input values here come from those examples. The displayed margins use Eq. 11 without rounding intermediate totals. The paper also gives rounded margins from Eq. 12.</p>
+      <p>The model assumes many fractions, independent Gaussian errors, a well-conformed dose distribution and a target large relative to the errors. Rotations and shape change are outside this model. The bias illustration translates the centred solution along one axis. The page is an educational example.</p>
+    </details>
+    <noscript><p>Enable JavaScript to explore the margin and dose edge.</p></noscript>
+  </main>
+</body>
+</html>

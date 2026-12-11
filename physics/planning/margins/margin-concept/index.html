@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive illustration of CTV coverage over 20 fractions with a PTV margin.">
+  <title>The margin concept</title>
+  <link rel="stylesheet" href="./diagram.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Diagrams"><a href="../../../../">← Diagrams</a><a href="../margin-concept-vanherk/">Van Herk margin recipe →</a></nav>
+    <h1>The margin concept</h1>
+    <p class="intro">A planning target volume (PTV) margin helps preserve clinical target volume (CTV) coverage over a course of treatment.</p>
+    <figure>
+      <div class="diagram">
+        <svg id="fields" viewBox="0 0 420 410" role="img" aria-labelledby="plot-title plot-description">
+          <title id="plot-title">CTV coverage across a fractionated treatment</title>
+          <desc id="plot-description">The green CTV is inside the dashed blue PTV. The gold field shifts at each fraction. Orange traces the region covered by at least 95% of delivered fractions.</desc>
+          <g id="layers"></g>
+        </svg>
+        <div class="readout">
+          <div class="counter">
+            <span>Fractions delivered</span>
+            <strong id="count">0 / 20</strong>
+          </div>
+          <p>Each fraction delivers an equally weighted, PTV-sized field with a different position.</p>
+          <p id="threshold" class="threshold">Advance a fraction to see the coverage contour.</p>
+          <ul class="legend" aria-label="Plot legend">
+            <li><i class="ctv"></i> Clinical target volume (CTV)</li>
+            <li><i class="ptv"></i> Planning target volume (PTV)</li>
+            <li><i class="field"></i> Delivered fields</li>
+            <li><i class="coverage"></i> At least 95% of delivered fractions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="controls" aria-label="Fraction animation controls">
+        <button id="previous" type="button" aria-label="Previous fraction" disabled>←</button>
+        <button id="play" type="button">Play</button>
+        <button id="next" type="button" aria-label="Next fraction">→</button>
+        <label for="fraction">Fraction</label>
+        <input id="fraction" type="range" value="0" min="0" max="20" step="1" aria-valuetext="0 of 20 fractions">
+      </div>
+      <figcaption>Brighter shading marks points reached by more fields. This geometric model treats each point as either inside or outside a field.</figcaption>
+      <noscript><p><a href="./margin-concept.svg">View the completed course as a static diagram.</a></p></noscript>
+    </figure>
+    <p class="downloads">Completed course <a href="./margin-concept.pptx" download>PowerPoint</a> <a href="./margin-concept.svg" download>SVG</a> <a href="./margin-concept.png" download>PNG</a></p>
+  </main>
+</body>
+</html>
