@@ -12,13 +12,13 @@
 .coverage-readout [data-coverage="misses"] { color: #fdba74; }
 .course-readout { margin: .55rem 0 .95rem; font-size: .92rem; }
 .course-readout strong { color: #bfdbfe; }
-.course-settings { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: .8rem; padding: .8rem 1rem; background: #eaf0f7; border-radius: 0 0 14px 14px; }
+.course-settings { display: grid; grid-template-columns: 1fr 1fr 1.12fr 1.12fr; gap: .8rem; padding: .8rem 1rem; background: #eaf0f7; border-radius: 0 0 14px 14px; }
 .course-settings label { min-width: 0; font-size: .9rem; font-weight: 650; }
 .course-settings select { margin-bottom: 0; font-size: 1rem; font-weight: 400; }
-.penumbra-control { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: .35rem .55rem; }
-.penumbra-control output { font-size: .9rem; font-variant-numeric: tabular-nums; }
-.penumbra-control input { grid-column: 1 / -1; width: 100%; margin: .4rem 0; accent-color: #306abb; }
-.penumbra-control span { grid-column: 1 / -1; font-size: .8rem; color: #4c6076; }
+.course-slider { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: .35rem .55rem; }
+.course-slider output { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.course-slider input { grid-column: 1 / -1; width: 100%; margin: .4rem 0; accent-color: #306abb; }
+.course-slider span { grid-column: 1 / -1; font-size: .8rem; color: #4c6076; }
 .recipe-heading { margin-top: 1.65rem; }
 .recipe-intro { margin: .35rem 0 1rem; max-width: 76ch; }
 .explorer, .plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -70,10 +70,9 @@ summary { cursor: pointer; font-weight: 650; }
 @media (max-width: 730px) {
   .explorer, .plots { grid-template-columns: 1fr; }
   .example-note, .comparison { min-height: 0; }
+  .course-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
   .delivery .diagram { grid-template-columns: 1fr; }
   .delivery .readout { padding: 0 1.1rem 1.2rem; }
-  .course-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .penumbra-control { grid-column: 1 / -1; }
 }

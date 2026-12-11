@@ -59,7 +59,13 @@
             <option value="3">3Σ shift</option>
           </select>
         </label>
-        <div class="penumbra-control">
+        <div class="course-slider">
+          <label for="course-random" id="course-random-label">Random shift SD</label>
+          <output id="course-random-value" for="course-random">2.6 mm</output>
+          <input type="range" id="course-random" min="0" max="15" step="0.1" value="2.6" aria-describedby="course-random-note">
+          <span id="course-random-note">Combined random errors</span>
+        </div>
+        <div class="course-slider">
           <label for="course-penumbra">Penumbra SD</label>
           <output id="course-penumbra-value" for="course-penumbra">3.2 mm</output>
           <input type="range" id="course-penumbra" min="0" max="12" step="0.1" value="3.2">

@@ -7,8 +7,8 @@ const preset = byId("preset");
 const entry = document.querySelector("form");
 const toMm = value => `${value.toFixed(2)} mm`;
 let combined;
-const updateDelivery = connectDeliveryDemo(value => {
-  byId("penumbra").value = value;
+const updateDelivery = connectDeliveryDemo((id, value) => {
+  byId(id).value = value;
   updateCustomInputs();
 });
 
@@ -53,7 +53,7 @@ function render() {
   byId("blur-bar").style.flexGrow = result.blurMargin;
   drawMeans(result);
   drawDose(result);
-  updateDelivery(result);
+  updateDelivery(result, { combined, randomInput: byId("r-setup").valueAsNumber });
 }
 
 const grid = "#dbe3ed";

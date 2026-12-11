@@ -10,7 +10,7 @@ const latestColour = "#facc69";
 const byId = id => document.getElementById(id);
 const formatOffset = value => `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(1)} mm`;
 
-export function connectDeliveryDemo(onPenumbraChange) {
+export function connectDeliveryDemo(onInputChange) {
   const canvas = byId("fields");
   const ctx = canvas.getContext("2d");
   ctx.scale(canvas.width / plotSize, canvas.height / plotSize);
@@ -24,11 +24,16 @@ export function connectDeliveryDemo(onPenumbraChange) {
   const slider = byId("course-penumbra");
   const sliderValue = byId("course-penumbra-value");
   const penumbraWidth = byId("course-penumbra-width");
+  const randomSlider = byId("course-random");
+  const randomValue = byId("course-random-value");
+  const randomLabel = byId("course-random-label");
+  const randomNote = byId("course-random-note");
   const count = byId("count");
   const doseReadout = byId("minimum-dose");
   const coverage = byId("coverage-status");
   let course;
   let recipe;
+  let randomSetting;
 
   function render(fraction) {
     if (!course) return;
@@ -51,21 +56,28 @@ export function connectDeliveryDemo(onPenumbraChange) {
 
   const redraw = connectFractionPlayer(byId("fraction-controls"), fractionCount, render);
 
-  function update(result) {
+  function update(result, setting) {
     recipe = result;
+    randomSetting = setting;
     course = makeCourse(recipe, Number(systematic.value), margin.value === "expanded");
     slider.value = recipe.penumbra;
     sliderValue.textContent = `${recipe.penumbra.toFixed(1)} mm`;
     slider.setAttribute("aria-valuetext", sliderValue.textContent);
     penumbraWidth.textContent = `95% to 50% edge width ${(course.radius50 - course.ptvRadius).toFixed(1)} mm`;
+    randomSlider.value = setting.randomInput;
+    randomValue.textContent = `${setting.randomInput.toFixed(1)} mm`;
+    randomSlider.setAttribute("aria-valuetext", randomValue.textContent);
+    randomLabel.textContent = setting.combined ? "Random shift SD" : "Random setup SD";
+    randomNote.textContent = setting.combined ? "Combined random errors" : `Total random SD ${recipe.random.toFixed(1)} mm`;
     byId("applied-margin").textContent = `${course.appliedMargin.toFixed(2)} mm`;
     byId("course-shift").textContent = `Mean target shift ${formatOffset(course.targetOffset)}`;
     redraw();
   }
 
-  margin.addEventListener("change", () => update(recipe));
-  systematic.addEventListener("change", () => update(recipe));
-  slider.addEventListener("input", () => onPenumbraChange(slider.valueAsNumber));
+  margin.addEventListener("change", () => update(recipe, randomSetting));
+  systematic.addEventListener("change", () => update(recipe, randomSetting));
+  slider.addEventListener("input", () => onInputChange("penumbra", slider.valueAsNumber));
+  randomSlider.addEventListener("input", () => onInputChange("r-setup", randomSlider.valueAsNumber));
   return update;
 }
 
