@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { copyFile, mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import {
-  background, colours, legend, offsets, requiredFields, scene, svgLayers,
+  background, colours, frameHeight, frameWidth, legend, offsets, requiredFields, scene, svgLayers,
 } from "../physics/planning/margins/margin-concept/scene.mjs";
 
 const { RUNTIME_NODE_MODULES, SKILL_DIR, RUNTIME_PYTHON } = process.env;
@@ -21,13 +23,15 @@ const font = "Arial";
 const n = offsets.length;
 const plot = { x: 56, y: 124, scale: 1.26 };
 const layers = scene(n);
+const countWord = { name: "Fraction count", value: `${n} / ${n}`, x: 641, y: 192, w: 530, h: 80, pt: 55, bold: true };
+const coverageWord = { name: "Coverage result", value: `Orange encloses points reached by at least ${requiredFields(n)} fields.`, x: 645, y: 382, w: 580, h: 31, pt: 17, colour: "#fdba74" };
 const words = [
   { name: "Title", value: "The margin concept", x: 76, y: 51, w: 1100, h: 65, pt: 37, bold: true },
   { name: "Counter label", value: "Fractions delivered", x: 645, y: 162, w: 530, h: 32, pt: 18 },
-  { name: "Fraction count", value: `${n} / ${n}`, x: 641, y: 192, w: 530, h: 80, pt: 55, bold: true },
+  countWord,
   { name: "Explanation 1", value: "Each fraction delivers a PTV-sized field", x: 645, y: 297, w: 555, h: 31, pt: 18 },
   { name: "Explanation 2", value: "with a different position.", x: 645, y: 328, w: 555, h: 31, pt: 18 },
-  { name: "Coverage result", value: `Orange encloses points reached by at least ${requiredFields(n)} fields.`, x: 645, y: 382, w: 580, h: 31, pt: 17, colour: "#fdba74" },
+  coverageWord,
   ...legend.map(({ label }, index) => ({
     name: label, value: label, x: 715, y: 442 + 38 * index, w: 490, h: 29, pt: 16,
   })),
@@ -59,13 +63,13 @@ const slide = deck.slides.add();
 slide.background.fill = background;
 const invisible = { style: "solid", fill: "none", width: 0 };
 
-for (const layer of layers) {
+function addPlotShape(layer, prefix) {
   const { name, fill = "none", weight = 0, stroke = "none", dash } = layer;
   const line = { style: dash ? "dashed" : "solid", fill: stroke, width: weight * plot.scale };
   if (layer.kind === "circle") {
     const { cx, cy, r } = layer;
     slide.shapes.add({
-      name, geometry: "ellipse", fill, line,
+      name: prefix + name, geometry: "ellipse", fill, line,
       position: {
         left: plot.x + (cx - r) * plot.scale, top: plot.y + (cy - r) * plot.scale,
         width: 2 * r * plot.scale, height: 2 * r * plot.scale,
@@ -79,7 +83,7 @@ for (const layer of layers) {
     const height = Math.max(...points.map(({ y }) => y)) - top;
     const [first, ...rest] = points.map(({ x, y }) => ({ x: x - left, y: y - top }));
     slide.shapes.add({
-      name, geometry: "custom", fill, line,
+      name: prefix + name, geometry: "custom", fill, line,
       position: { left: plot.x + left, top: plot.y + top, width, height },
       customPaths: [{ width, height, commands: [
         { moveTo: first }, ...rest.map(point => ({ lineTo: point })), { close: {} },
@@ -88,7 +92,7 @@ for (const layer of layers) {
   }
 }
 
-for (const { name, value, x, y, w, h, pt, bold, colour } of words) {
+function addText({ name, value, x, y, w, h, pt, bold, colour }) {
   const box = slide.shapes.add({
     name, geometry: "textbox", fill: "none", line: invisible,
     position: { left: x, top: y, width: w, height: h },
@@ -101,6 +105,10 @@ for (const { name, value, x, y, w, h, pt, bold, colour } of words) {
   };
 }
 
+for (const word of words) {
+  if (word !== countWord && word !== coverageWord) addText(word);
+}
+
 for (const { y, stroke, weight, dash, label } of keys) {
   slide.shapes.add({
     name: `Legend line for ${label}`, geometry: "line", fill: "none",
@@ -109,18 +117,53 @@ for (const { y, stroke, weight, dash, label } of keys) {
   });
 }
 
+// Each frame covers the same plot and text regions so a single entrance effect
+// can advance the build without leaving visual remnants of the previous state.
+for (let fraction = 0; fraction <= n; fraction += 1) {
+  const prefix = `Frame ${fraction}: `;
+  const masks = [
+    { left: plot.x, top: plot.y, width: frameWidth * plot.scale, height: frameHeight * plot.scale },
+    { left: countWord.x, top: countWord.y, width: countWord.w, height: countWord.h },
+    { left: coverageWord.x, top: coverageWord.y, width: coverageWord.w, height: coverageWord.h },
+  ];
+  masks.forEach((position, i) => {
+    slide.shapes.add({
+      name: `${prefix}Background ${i + 1}`, geometry: "rect", position,
+      fill: background, line: invisible,
+    });
+  });
+  scene(fraction).forEach(layer => addPlotShape(layer, prefix));
+  addText({ ...countWord, name: prefix + countWord.name, value: `${fraction} / ${n}` });
+  let message = coverageWord.value;
+  if (fraction === 0) message = "Click to deliver the first fraction.";
+  else if (fraction === 1) message = "Orange encloses the first delivered field.";
+  else if (requiredFields(fraction) === fraction) message = "Orange encloses points reached by every field.";
+  addText({ ...coverageWord, name: prefix + coverageWord.name, value: message });
+}
+
+const raw = path.join(build, "margin-concept-shapes.pptx");
 const candidate = path.join(build, "margin-concept-draft.pptx");
 const verified = path.join(build, "verified");
 await mkdir(verified);
 const final = path.join(verified, "margin-concept.pptx");
+let finalizePresentation;
 if (SKILL_DIR && RUNTIME_PYTHON) {
   const helpers = path.join(SKILL_DIR, "container_tools");
-  const { makeSpeakerNotesParagraphs, finalizePresentation } = await import(pathToFileURL(path.join(helpers, "artifact_tool_utils.mjs")).href);
-  slide.speakerNotes.text = makeSpeakerNotesParagraphs({ cues: [
-    "This is the last frame of the 20-fraction example. Explain that the 95% contour at this point is the region reached by at least 19 fields.",
+  const tools = await import(pathToFileURL(path.join(helpers, "artifact_tool_utils.mjs")).href);
+  finalizePresentation = tools.finalizePresentation;
+  slide.speakerNotes.text = tools.makeSpeakerNotesParagraphs({ cues: [
+    "In Slide Show, click or advance once per fraction. In the final frame, the orange contour encloses points reached by at least 19 of the 20 fields.",
     "Each fraction contributes one unit inside its shifted disc and zero outside. Ask the audience to trace the CTV edge against the orange contour.",
   ] });
-  await (await PresentationFile.exportPptx(deck)).save(candidate);
+}
+
+await (await PresentationFile.exportPptx(deck)).save(raw);
+await promisify(execFile)(RUNTIME_PYTHON ?? "python3", [
+  fileURLToPath(new URL("./animate-margin-pptx.py", import.meta.url)), raw, candidate, String(n),
+]);
+
+if (finalizePresentation) {
+  const helpers = path.join(SKILL_DIR, "container_tools");
   const result = await finalizePresentation({
     workspaceDir: build,
     candidatePath: candidate,
@@ -136,7 +179,7 @@ if (SKILL_DIR && RUNTIME_PYTHON) {
   });
   assert.ok(result);
 } else {
-  await (await PresentationFile.exportPptx(deck)).save(final);
+  await copyFile(candidate, final);
 }
 const preview = await deck.export({ slide, format: "png", scale: 1 });
 await writeFile(path.join(build, "slide-preview.png"), new Uint8Array(await preview.arrayBuffer()));

@@ -13,12 +13,12 @@ GitHub Pages can serve this directory directly from the root of `main` with no b
 
 - [The margin concept](./physics/planning/margins/margin-concept/) uses a fixed sequence of 20 field positions.
   The web page and the static exports share `scene.mjs`.
-  The PowerPoint uses editable shapes and text.
+  The PowerPoint uses editable shapes and text. Start Slide Show and advance once per fraction.
 - [The van Herk margin recipe](./physics/planning/margins/margin-concept-vanherk/) includes the published prostate examples and illustrates a directional bias.
   Add `?preset=bias` or `?preset=prostate-ap` to open one of those examples directly.
 
 ## Regenerate the static margin diagram
 
-Run `node scripts/export-margin.mjs` with `@oai/artifact-tool` and `sharp` available to Node.
+Run `node scripts/export-margin.mjs` with Python 3 on the path and `@oai/artifact-tool` and `sharp` available to Node.
 With the Codex bundled dependencies, set `RUNTIME_NODE_MODULES` to the bundled packages path.
 The SVG, PNG and one-slide PPTX are written to the diagram directory.
