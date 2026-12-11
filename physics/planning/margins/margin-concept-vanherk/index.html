@@ -13,7 +13,63 @@
   <main>
     <nav aria-label="Diagrams"><a href="../../../../">← Diagrams</a><a href="../margin-concept/">The margin concept →</a></nav>
     <h1>The van Herk margin recipe</h1>
-    <p class="intro">In the original model, the CTV receives at least 95% of the nominal dose at its coldest point for 90% of patients.</p>
+    <p class="intro">Deliver the same 20 fractions with and without the van Herk margin. Watch the treatment field shift and the 95% dose contour build around the clinical target volume (CTV).</p>
+    <figure class="delivery" aria-label="Fraction-by-fraction coverage">
+      <div class="diagram">
+        <canvas id="fields" width="840" height="840" role="img" aria-label="Transverse dose and treatment fields" aria-describedby="delivery-caption">
+          The plot shows the CTV, planned PTV, latest fraction’s dose edges and accumulated 95% dose contour.
+        </canvas>
+        <div class="readout">
+          <div class="counter">
+            <span>Fractions delivered</span>
+            <strong id="count">0 / 20</strong>
+          </div>
+          <div class="coverage-readout">
+            <span>Minimum accumulated CTV dose (sampled)</span>
+            <div role="status"><strong id="minimum-dose">—</strong><span id="coverage-status">Advance a fraction</span></div>
+          </div>
+          <p class="course-readout"><strong id="applied-margin">11.26 mm</strong> margin · <span id="course-shift"></span></p>
+          <ul class="legend" aria-label="Plot legend">
+            <li><i class="ctv"></i> CTV</li>
+            <li><i class="ptv"></i> Planned PTV and planned 95% dose edge</li>
+            <li><i class="fraction95"></i> Latest fraction’s 95% dose edge</li>
+            <li><i class="fraction50"></i> Latest fraction’s 50% dose edge</li>
+            <li><i class="coverage"></i> Accumulated 95% dose contour</li>
+          </ul>
+        </div>
+      </div>
+      <div id="fraction-controls" class="controls" aria-label="Fraction animation controls">
+        <button id="previous" type="button" aria-label="Previous fraction" disabled>←</button>
+        <button id="play" type="button">Play</button>
+        <button id="next" type="button" aria-label="Next fraction">→</button>
+        <label for="fraction">Fraction</label>
+        <input id="fraction" type="range" value="0" min="0" max="20" step="1" aria-valuetext="0 of 20 fractions">
+      </div>
+      <div class="course-settings">
+        <label for="course-margin">Margin
+          <select id="course-margin">
+            <option value="expanded" selected>Van Herk margin</option>
+            <option value="none">No margin</option>
+          </select>
+        </label>
+        <label for="course-systematic">Patient’s systematic shift
+          <select id="course-systematic">
+            <option value="0">No systematic shift</option>
+            <option value="2" selected>2Σ shift</option>
+            <option value="3">3Σ shift</option>
+          </select>
+        </label>
+        <div class="penumbra-control">
+          <label for="course-penumbra">Penumbra SD</label>
+          <output id="course-penumbra-value" for="course-penumbra">3.2 mm</output>
+          <input type="range" id="course-penumbra" min="0" max="12" step="0.1" value="3.2">
+          <span id="course-penumbra-width">95% to 50% edge width 5.3 mm</span>
+        </div>
+      </div>
+      <figcaption id="delivery-caption">The gold band shows the latest fraction’s fall-off from 95% to 50%. The dots mark delivered field centres. Shading shows mean dose across the delivered fractions as a percentage of their nominal dose. The target stays fixed while the treatment field moves.</figcaption>
+    </figure>
+    <h2 class="recipe-heading">Where the margin comes from</h2>
+    <p class="recipe-intro">Van Herk’s original criterion is a minimum CTV dose of 95% of nominal in 90% of patients. The animation follows one fixed example course in a 2D slice. Edit the inputs below to change the course above.</p>
     <div class="explorer">
       <form aria-label="Margin inputs">
         <label for="preset">Example</label>
@@ -103,6 +159,7 @@
       <p>van Herk, Remeijer, Rasch and Lebesque, <cite>Int J Radiat Oncol Biol Phys</cite> 47(4), 1121–1135 (2000). <a href="https://doi.org/10.1016/S0360-3016(00)00518-6">Original article</a>. Eq. 11 gives the penumbra-dependent recipe. Eq. 12 and Table 3 give the approximation for σ<sub>p</sub> = 3.2 mm, over random SDs of about 0–5 mm. At σ<sub>p</sub> = 3.2 mm the planned distance from the 50% to 95% edge is about 5.25 mm.</p>
       <p>Table 1 gives component SDs in prostate examples from the authors’ institution. Fig. 6 uses rounded isotropic SDs of 3.9 mm systematic and 2.6 mm random and illustrates four different applied margins. The input values here come from those examples. The displayed margins use Eq. 11 without rounding intermediate totals. The paper also gives rounded margins from Eq. 12.</p>
       <p>The model assumes many fractions, independent Gaussian errors, a well-conformed dose distribution and a target large relative to the errors. Rotations and shape change are outside this model. The bias illustration translates the centred solution along one axis. The page is an educational example.</p>
+      <p>The animation uses a 50 mm circular CTV and a Gaussian dose fall-off at each field edge. The planned 95% dose edge lies at the PTV boundary. The course uses the same 20 positions as the basic diagram, rescaled to the selected random SD and centred on the chosen course mean. The patient’s systematic shift and mean target bias add along the horizontal axis. The plots below the inputs show the analytic recipe, which uses the many-fraction approximation.</p>
     </details>
     <noscript><p>Enable JavaScript to explore the margin and dose edge.</p></noscript>
   </main>

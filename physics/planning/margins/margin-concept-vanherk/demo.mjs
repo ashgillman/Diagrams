@@ -1,3 +1,4 @@
+import { connectDeliveryDemo } from "./delivery.mjs";
 import { doseAt, marginModel, presets } from "./model.mjs";
 
 const byId = id => document.getElementById(id);
@@ -6,6 +7,10 @@ const preset = byId("preset");
 const entry = document.querySelector("form");
 const toMm = value => `${value.toFixed(2)} mm`;
 let combined;
+const updateDelivery = connectDeliveryDemo(value => {
+  byId("penumbra").value = value;
+  updateCustomInputs();
+});
 
 function setText(id, value) {
   byId(id).textContent = value;
@@ -48,6 +53,7 @@ function render() {
   byId("blur-bar").style.flexGrow = result.blurMargin;
   drawMeans(result);
   drawDose(result);
+  updateDelivery(result);
 }
 
 const grid = "#dbe3ed";
@@ -120,15 +126,17 @@ function drawDose({ penumbra, blurred, blurMargin }) {
     + text((planned95 + blurred95) / 2, 20, label);
 }
 
-preset.addEventListener("change", () => loadPreset(preset.value));
-entry.addEventListener("submit", event => event.preventDefault());
-inputs.forEach(input => input.addEventListener("input", () => {
+function updateCustomInputs() {
   preset.value = "custom";
   setText("example-note", combined
     ? "Custom values. Adjust the combined SDs, or select a Table 1 example to edit individual components."
     : "Custom values. Edit the individual component SDs.");
   render();
-}));
+}
+
+preset.addEventListener("change", () => loadPreset(preset.value));
+entry.addEventListener("submit", event => event.preventDefault());
+inputs.forEach(input => input.addEventListener("input", updateCustomInputs));
 
 const initialPreset = new URLSearchParams(location.search).get("preset");
 loadPreset(Object.hasOwn(presets, initialPreset) ? initialPreset : "figure-6");

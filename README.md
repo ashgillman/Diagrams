@@ -14,8 +14,11 @@ GitHub Pages can serve this directory directly from the root of `main` with no b
 - [The margin concept](./physics/planning/margins/margin-concept/) uses a fixed sequence of 20 field positions.
   The web page and the static exports share `scene.mjs`.
   The PowerPoint uses editable shapes and text. Start Slide Show and advance once per fraction.
-- [The van Herk margin recipe](./physics/planning/margins/margin-concept-vanherk/) includes the published prostate examples and illustrates a directional bias.
+- [The van Herk margin recipe](./physics/planning/margins/margin-concept-vanherk/) shows the dose edge and 95% CTV coverage over a 20-fraction course with the published prostate inputs.
+  Switching off the margin retains the same field offsets and fraction count for comparison.
   Add `?preset=bias` or `?preset=prostate-ap` to open one of those examples directly.
+
+Run `node --test` to check the fractional dose calculations and margin comparison.
 
 ## Regenerate the static margin diagram
 
