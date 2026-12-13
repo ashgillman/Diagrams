@@ -52,6 +52,9 @@ def group_frames(tree, total):
         if match:
             fraction, name = match.groups()
             data.set("name", name)
+            if name.startswith("Background "):
+                # Sample the current slide background, including patterned fills.
+                shape.set("useBgFill", "1")
             shapes_by_frame[int(fraction)].append(shape)
             tree.remove(shape)
     if not all(shapes_by_frame):

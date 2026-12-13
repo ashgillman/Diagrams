@@ -6,6 +6,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
+import { bodyFont, foreground, headingFont, officeFontPolicy, useOfficeTheme } from "./powerpoint-theme.mjs";
 import {
   background, colours, frameHeight, frameWidth, legend, offsets, requiredFields, scene, svgLayers,
 } from "../physics/planning/margins/margin-concept/scene.mjs";
@@ -59,13 +60,22 @@ ${keys.map(({ y, stroke, weight, dash }) =>
 `;
 
 const deck = Presentation.create({ slideSize: { width, height } });
+useOfficeTheme(deck);
 const slide = deck.slides.add();
-slide.background.fill = background;
 const invisible = { style: "solid", fill: "none", width: 0 };
+const plotColours = new Map([
+  [colours.ctv, "#16804d"],
+  [colours.ptv, "#2d75b6"],
+  [colours.field, "#92701c"],
+  [colours.recent, "#ad7800"],
+  [colours.coverage, "#bc6518"],
+]);
 
 function addPlotShape(layer, prefix) {
-  const { name, fill = "none", weight = 0, stroke = "none", dash } = layer;
-  const line = { style: dash ? "dashed" : "solid", fill: stroke, width: weight * plot.scale };
+  const { name, weight = 0, stroke = "none", dash } = layer;
+  // Nested translucent contours build up the gold shading over the slide background.
+  const fill = layer.kind === "polygon" && layer.fill ? "#bf8000/20" : plotColours.get(layer.fill) ?? "none";
+  const line = { style: dash ? "dashed" : "solid", fill: plotColours.get(stroke) ?? stroke, width: weight * plot.scale };
   if (layer.kind === "circle") {
     const { cx, cy, r } = layer;
     slide.shapes.add({
@@ -92,28 +102,32 @@ function addPlotShape(layer, prefix) {
   }
 }
 
-function addText({ name, value, x, y, w, h, pt, bold, colour }) {
+function addText({ name, value, x, y, w, h, pt, bold }) {
   const box = slide.shapes.add({
     name, geometry: "textbox", fill: "none", line: invisible,
     position: { left: x, top: y, width: w, height: h },
   });
   box.text = value;
   box.text.style = {
-    typeface: font, fontSize: `${pt}pt`, bold, insets: 0,
-    color: colour ?? (bold ? colours.white : colours.quiet),
+    typeface: name === "Title" ? headingFont : bodyFont, fontSize: `${pt}pt`, bold, insets: 0,
+    color: foreground,
     verticalAlignment: "middle", wrap: "none",
   };
 }
 
 for (const word of words) {
-  if (word !== countWord && word !== coverageWord) addText(word);
+  if (word === countWord || word === coverageWord) continue;
+  addText(word.name === "Model note" ? {
+    ...word,
+    value: "Stronger gold shading indicates more fields. Each point is either inside or outside a field.",
+  } : word);
 }
 
 for (const { y, stroke, weight, dash, label } of keys) {
   slide.shapes.add({
     name: `Legend line for ${label}`, geometry: "line", fill: "none",
     position: { left: 645, top: y, width: 54, height: 0 },
-    line: { style: dash ? "dashed" : "solid", fill: stroke, width: weight },
+    line: { style: dash ? "dashed" : "solid", fill: plotColours.get(stroke), width: weight },
   });
 }
 
@@ -123,13 +137,13 @@ for (let fraction = 0; fraction <= n; fraction += 1) {
   const prefix = `Frame ${fraction}: `;
   const masks = [
     { left: plot.x, top: plot.y, width: frameWidth * plot.scale, height: frameHeight * plot.scale },
-    { left: countWord.x, top: countWord.y, width: countWord.w, height: countWord.h },
+    { left: countWord.x, top: countWord.y, width: countWord.w, height: countWord.h + 12 },
     { left: coverageWord.x, top: coverageWord.y, width: coverageWord.w, height: coverageWord.h },
   ];
   masks.forEach((position, i) => {
     slide.shapes.add({
       name: `${prefix}Background ${i + 1}`, geometry: "rect", position,
-      fill: background, line: invisible,
+      fill: "bg1", line: invisible,
     });
   });
   scene(fraction).forEach(layer => addPlotShape(layer, prefix));
@@ -173,7 +187,7 @@ if (finalizePresentation) {
     layoutValidatorPath: path.join(helpers, "inspect_presentation_layout_geometry.py"),
     layoutArgs: ["--expected-slide-size-emu", "12192000,6858000"],
     requestedSlideCount: 1,
-    fontPolicy: { basis: "design", families: [font] },
+    fontPolicy: officeFontPolicy,
     verifyArtifactToolImport: true,
     receiptPath: path.join(build, "checks.json"),
   });

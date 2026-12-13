@@ -9,6 +9,16 @@ The root `index.html` is the catalogue and uses the stylesheet from AshGillman.g
 Run `python3 -m http.server 8000` from this directory and open [localhost:8000](http://localhost:8000/).
 GitHub Pages can serve this directory directly from the root of `main` with no build step.
 
+## Photon quantities
+
+[Photon quantities in one Compton history](./physics/fundamentals/photon-quantities/) compares five energy balances for a fixed scoring volume.
+The PowerPoint has a title slide and one slide per balance, with editable particle tracks, labels and equations.
+
+Regenerate the interactive page and SVG with `python3 physics/fundamentals/photon-quantities/regenerate-compton.py`.
+The same command exports the PNG when ImageMagick is installed.
+Run `node scripts/export-photon-quantities.mjs` to rebuild the PowerPoint from the same track geometry using Python 3 and `@oai/artifact-tool`.
+With the Codex bundled dependencies, set `RUNTIME_NODE_MODULES` to the bundled packages path.
+
 ## Margin diagrams
 
 - [The margin concept](./physics/planning/margins/margin-concept/) uses a fixed sequence of 20 field positions.
