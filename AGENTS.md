@@ -1,3 +1,9 @@
+# Diagram text
+
+- Use subheadings, captions, and footers sparingly, when they carry information the reader needs to interpret the diagram.
+- Remove text that repeats the title, labels, equations, or what the diagram already shows.
+- Keep necessary labels, units, assumptions, and source credits concise.
+
 # PowerPoint exports
 
 - Use PowerPoint's Office defaults for standalone decks, with Aptos Display headings, Aptos body text, and a background inherited from the slide master.
