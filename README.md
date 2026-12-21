@@ -14,7 +14,7 @@ GitHub Pages can serve this directory directly from the root of `main` with no b
 [Photon quantities in one Compton history](./physics/fundamentals/photon-quantities/) compares five energy balances for a fixed scoring volume.
 The PowerPoint has a title slide and one slide per balance, with editable particle tracks, labels and equations.
 
-[Compton energy accounting](./physics/fundamentals/photon-quantities/compton-accounting.html) is the compact walkthrough imported from the Library’s `projects/TEAP/5.1.2/compton-accounting.html`.
+[Terminology in Photon Energy Transfer](./physics/fundamentals/photon-quantities/compton-accounting.html) adds fluence and energy fluence to the compact walkthrough imported from the Library’s `projects/TEAP/5.1.2/compton-accounting.html`.
 
 Regenerate the interactive page and SVG with `python3 physics/fundamentals/photon-quantities/regenerate-compton.py`.
 The same command exports the PNG when ImageMagick is installed.
