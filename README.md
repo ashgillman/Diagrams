@@ -2,7 +2,8 @@
 
 A collection of reusable teaching diagrams.
 Each diagram has a directory containing its `index.html` and any downloadable formats.
-The root `index.html` is the catalogue and uses the stylesheet from AshGillman.github.io.
+The root `index.html` is the catalogue.
+It loads the [shared stylesheet](https://ashgillman.github.io/css/main.css) and includes the site header directly so GitHub Pages can serve it without a build step.
 
 ## Preview
 
