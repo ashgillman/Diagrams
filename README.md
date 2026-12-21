@@ -14,10 +14,18 @@ GitHub Pages can serve this directory directly from the root of `main` with no b
 [Photon quantities in one Compton history](./physics/fundamentals/photon-quantities/) compares five energy balances for a fixed scoring volume.
 The PowerPoint has a title slide and one slide per balance, with editable particle tracks, labels and equations.
 
+[Compton energy accounting](./physics/fundamentals/photon-quantities/compton-accounting.html) is the compact walkthrough imported from the Library’s `projects/TEAP/5.1.2/compton-accounting.html`.
+
 Regenerate the interactive page and SVG with `python3 physics/fundamentals/photon-quantities/regenerate-compton.py`.
 The same command exports the PNG when ImageMagick is installed.
 Run `node scripts/export-photon-quantities.mjs` to rebuild the PowerPoint from the same track geometry using Python 3 and `@oai/artifact-tool`.
 With the Codex bundled dependencies, set `RUNTIME_NODE_MODULES` to the bundled packages path.
+
+## TPS photon transport
+
+[TPS photon transport lab](./physics/planning/tps-transport/) compares five dose calculation models using a synthetic 2D phantom.
+The lab and its numerical tests come from the Library’s `projects/tps-transport/`.
+The model notes and SVG generator are in the Library’s `syntheses/photon-dose-transport.org`.
 
 ## Margin diagrams
 
@@ -28,7 +36,7 @@ With the Codex bundled dependencies, set `RUNTIME_NODE_MODULES` to the bundled p
   Switching off the margin retains the same field offsets and fraction count for comparison.
   Add `?preset=bias` or `?preset=prostate-ap` to open one of those examples directly.
 
-Run `node --test` to check the fractional dose calculations and margin comparison.
+Run `node --test` to check the TPS transport models, fractional dose calculations and margin comparison.
 
 ## Regenerate the static margin diagram
 

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive 2D teaching model of photon beamlets and dose transport.">
+  <title>TPS photon transport lab</title>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="physics.js"></script>
+  <script defer src="walkthrough.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <header>
+    <div class="page masthead">
+      <a class="back" href="../../../index.html">← Diagrams</a>
+      <h1>TPS photon transport lab</h1>
+      <p>Follow a row of beamlets from the incident field to energy deposition in a 2D phantom.</p>
+      <span class="scope">Teaching model · synthetic materials and dose units</span>
+      <a class="walk-jump" href="#walkthrough">Step through an algorithm ↓</a>
+    </div>
+  </header>
+  <main class="page">
+    <section class="workbench" aria-label="Transport comparison">
+      <div class="toolbar">
+        <label>Phantom <select id="phantom"><option value="edge">Lung-like insert</option><option value="slab">Lung-like slab</option><option value="water">Water</option><option value="bone">Bone-like insert</option></select></label>
+        <label>Delivery <select id="delivery"><option value="modulated">Four modulated apertures</option><option value="open">Open field</option><option value="narrow">One beamlet</option></select></label>
+        <label>Field shown <select id="scope"><option value="field">All beamlets</option><option value="single">Selected beamlet only</option></select></label>
+      </div>
+      <div class="timeline" aria-label="Calculation stages">
+        <button data-phase="0" type="button">Incident field</button>
+        <button data-phase="1" type="button">Primary attenuation</button>
+        <button data-phase="2" type="button">Transport probe</button>
+        <button data-phase="3" type="button">Dose accumulation</button>
+      </div>
+      <div class="playback">
+        <button id="play" class="primary" type="button">Play walkthrough</button>
+        <label class="scrubber"><span class="sr-only">Stage progress</span><input id="progress" type="range" min="0" max="1000" value="1000"></label>
+        <span id="progress-value"></span>
+      </div>
+      <div class="stage-detail">
+        <p id="stage-description" class="stage-description"></p>
+        <label id="primary-control" hidden>Map <select id="primary-map"><option value="primary">Uncollided primary</option><option value="released">Released energy</option></select></label>
+      </div>
+      <div class="maps">
+        <section class="map-card">
+          <label for="method-left"><span class="side-key left-key">A</span> Algorithm <select id="method-left"></select></label>
+          <canvas id="map-left" width="484" height="435" role="img" aria-label="Algorithm A map of the phantom. Use the beamlet and depth controls to inspect the result."></canvas>
+          <p id="caption-left" class="map-caption"></p>
+        </section>
+        <section class="map-card">
+          <label for="method-right"><span class="side-key right-key">B</span> Algorithm <select id="method-right"></select></label>
+          <canvas id="map-right" width="484" height="435" role="img" aria-label="Algorithm B map of the phantom. Use the beamlet and depth controls to inspect the result."></canvas>
+          <p id="caption-right" class="map-caption"></p>
+        </section>
+      </div>
+      <div class="legend">
+        <span id="material-legend"></span>
+        <span id="scale-legend"><span id="scale-start">0</span><span class="gradient" aria-hidden="true"></span><span id="scale-end"></span><span id="scale-unit"></span></span>
+      </div>
+    </section>
+    <section id="walkthrough" class="detail-card walkthrough" aria-labelledby="walk-heading">
+      <h2 id="walk-heading">Step through an algorithm</h2>
+      <p class="muted">Follow the numbered diagram, then step through the real calculations from one origin in the current phantom.</p>
+      <details class="walk-overview">
+        <summary>How apertures become beamlet dose</summary>
+        <div class="walk-figure-scroll"><img src="figures/beamlet-sequence.svg" alt="Four steps from weighted apertures to incident beamlets, primary transport and cumulative dose."></div>
+      </details>
+      <details class="walk-overview">
+        <summary>How the clinical engines differ</summary>
+        <div class="walk-figure-scroll"><img src="figures/clinical-sequence.svg" alt="Alternative clinical models for photon dose: Eclipse AAA, collapsed cone, Acuros XB and photon Monte Carlo."></div>
+      </details>
+      <div class="toolbar walk-controls">
+        <label>Algorithm <select id="walk-method"></select></label>
+        <label>Beamlet <select id="walk-beam"></select></label>
+        <label>Origin depth <input id="walk-depth" type="range" min="0" max="63" value="26"><output id="walk-depth-value" for="walk-depth"></output></label>
+        <a id="walk-open-figure" href="figures/anisotropic-sequence.svg" target="_blank" rel="noopener">Open report figure ↗</a>
+      </div>
+      <div class="walk-figure-scroll" id="walk-scroll" tabindex="0" aria-label="Sequence diagram, scroll horizontally if needed">
+        <div class="walk-figure">
+          <img id="walk-figure" src="figures/anisotropic-sequence.svg" alt="">
+          <span id="walk-highlight" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="timeline walk-steps" id="walk-steps" aria-label="Choose a step in the algorithm"></div>
+      <p id="walk-explanation" class="walk-explanation" aria-live="polite"></p>
+      <div class="walk-inspection">
+        <div class="walk-map-card">
+          <canvas id="walk-map" width="484" height="435" role="img" aria-label="Calculated unit probe and highlighted cell for the current inspection step."></canvas>
+          <p class="muted">Cumulative deposited energy. The outlined cell is the one shown in the readout.</p>
+        </div>
+        <div class="walk-numbers">
+          <div class="walk-playback">
+            <button id="walk-prev" type="button" aria-label="Previous transport frame">−1</button>
+            <button id="walk-play" class="primary" type="button">Play transport</button>
+            <button id="walk-next" type="button" aria-label="Next transport frame">+1</button>
+            <label><span class="sr-only">Transport frame</span><input id="walk-tick" type="range" min="0" max="1" value="0"></label>
+            <output id="walk-tick-value" for="walk-tick"></output>
+          </div>
+          <label id="walk-direction-label" hidden>Inspect ray <select id="walk-direction"></select></label>
+          <h3 id="walk-cell"></h3>
+          <dl id="walk-values" class="walk-values"></dl>
+          <div id="walk-branches"></div>
+        </div>
+      </div>
+    </section>
+    <section class="diagnostics" aria-label="Beamlets and dose profiles">
+      <div class="detail-card">
+        <h2>Beamlets and apertures</h2>
+        <div id="beamlets" class="beamlets" aria-label="Select a beamlet"></div>
+        <p id="beam-detail" class="numbers"></p>
+        <div class="toolbar compact">
+          <label>Selected beamlet <select id="beam-select"></select></label>
+          <label>Probe / profile depth <input id="depth" type="range" min="0" max="63" value="26"><output id="depth-value" for="depth"></output></label>
+        </div>
+        <div class="segments" id="segments"></div>
+        <details>
+          <summary>Monte Carlo sampling</summary>
+          <div class="toolbar compact">
+            <label>Histories per contributing beamlet <select id="histories"><option value="300">300</option><option value="1800" selected>1,800</option><option value="12000">12,000</option></select></label>
+            <button type="button" id="seed">Change seed</button>
+            <output id="seed-value"></output>
+          </div>
+        </details>
+      </div>
+      <div class="detail-card">
+        <h2>Lateral dose profile</h2>
+        <p class="muted" id="profile-description"></p>
+        <canvas id="profile" width="630" height="220" role="img" aria-label="Lateral dose profiles for algorithms A and B at the selected depth."></canvas>
+        <p id="pixel" class="numbers"></p>
+        <p class="ledger" id="balance"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

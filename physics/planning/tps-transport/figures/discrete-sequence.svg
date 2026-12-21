@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, sans-serif">
+  <title id="title">Deterministic transport</title>
+  <desc id="desc">Teaching model · expected energy in cell × group × direction states. Seed the grid. Start the high photon group in one direction. Route each fraction. Send the surviving and converted energy shares. Merge arrivals. Add arrivals with the same destination state. Tally electron losses. Score loss and carry residual to other cells.</desc>
+  <defs>
+    <marker id="1d1d1d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#1d1d1d" />
+    </marker>
+    <marker id="385b73" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#385b73" />
+    </marker>
+    <marker id="875c1b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#875c1b" />
+    </marker>
+    <marker id="6e6e6e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#6e6e6e" />
+    </marker>
+    <marker id="505050" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#505050" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="300" fill="#ffffff" stroke="none" />
+  <text x="12" y="34" fill="#1d1d1d" font-size="22" font-weight="650" text-anchor="start">Deterministic transport</text>
+  <text x="12" y="56" fill="#505050" font-size="14" font-weight="400" text-anchor="start">Teaching model · expected energy in cell × group × direction states</text>
+  <polyline points="12,74 908,74" fill="none" stroke="#cecece" stroke-width="1" stroke-linejoin="round" />
+  <g transform="translate(12 74)">
+    <text x="8" y="27" fill="#1d1d1d" font-size="15" font-weight="650" text-anchor="start">1. Seed the grid</text>
+    <g transform="translate(27 46)">
+      <rect x="4" y="7" width="145" height="70" fill="#fafafa" stroke="#cecece" />
+      <rect x="74" y="8" width="74" height="68" fill="#edf0ed" stroke="none" />
+      <polyline points="18,8 18,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="32,8 32,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="46,8 46,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="60,8 60,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="74,8 74,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="88,8 88,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="102,8 102,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="116,8 116,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="130,8 130,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="144,8 144,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,21 148,21" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,35 148,35" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,49 148,49" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,63 148,63" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="67,2 67,37" fill="none" stroke="#1d1d1d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#1d1d1d)" />
+      <circle cx="67" cy="42" r="5" fill="white" stroke="#1d1d1d" stroke-width="1.2" />
+      <text x="89" y="45" fill="#1d1d1d" font-size="15" font-weight="700" text-anchor="start">γ high</text>
+    </g>
+    <text x="8" y="153" fill="#505050" font-size="14" font-weight="400" text-anchor="start">Start the high photon</text>
+    <text x="8" y="173" fill="#505050" font-size="14" font-weight="400" text-anchor="start">group in one direction.</text>
+  </g>
+  <polyline points="222,159 238,159" fill="none" stroke="#505050" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#505050)" />
+  <g transform="translate(242 74)">
+    <text x="8" y="27" fill="#1d1d1d" font-size="15" font-weight="650" text-anchor="start">2. Route each fraction</text>
+    <g transform="translate(27 46)">
+      <circle cx="16" cy="42" r="4" fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.2" />
+      <polyline points="19,42 46,42 68,16 100,16" fill="none" stroke="#1d1d1d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#1d1d1d)" />
+      <circle cx="107" cy="16" r="4" fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.2" />
+      <text x="118" y="20" fill="#1d1d1d" font-size="13" font-weight="650" text-anchor="start">γ high</text>
+      <polyline points="19,42 46,42 68,42 100,42" fill="none" stroke="#385b73" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#385b73)" />
+      <circle cx="107" cy="42" r="4" fill="#385b73" stroke="#385b73" stroke-width="1.2" />
+      <text x="118" y="46" fill="#385b73" font-size="13" font-weight="650" text-anchor="start">γ low</text>
+      <polyline points="19,42 46,42 68,68 100,68" fill="none" stroke="#875c1b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#875c1b)" />
+      <circle cx="107" cy="68" r="4" fill="#875c1b" stroke="#875c1b" stroke-width="1.2" />
+      <text x="118" y="72" fill="#875c1b" font-size="13" font-weight="650" text-anchor="start">e⁻</text>
+    </g>
+    <text x="8" y="153" fill="#505050" font-size="14" font-weight="400" text-anchor="start">Send the surviving and</text>
+    <text x="8" y="173" fill="#505050" font-size="14" font-weight="400" text-anchor="start">converted energy shares.</text>
+  </g>
+  <polyline points="452,159 468,159" fill="none" stroke="#505050" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#505050)" />
+  <g transform="translate(472 74)">
+    <text x="8" y="27" fill="#1d1d1d" font-size="15" font-weight="650" text-anchor="start">3. Merge arrivals</text>
+    <g transform="translate(27 46)">
+      <circle cx="21" cy="16" r="3.5" fill="#385b73" stroke="#385b73" stroke-width="1.2" />
+      <polyline points="24,16 48,16 81,42" fill="none" stroke="#385b73" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#385b73)" />
+      <circle cx="21" cy="42" r="3.5" fill="#385b73" stroke="#385b73" stroke-width="1.2" />
+      <polyline points="24,42 48,42 81,42" fill="none" stroke="#385b73" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#385b73)" />
+      <circle cx="21" cy="68" r="3.5" fill="#385b73" stroke="#385b73" stroke-width="1.2" />
+      <polyline points="24,68 48,68 81,42" fill="none" stroke="#385b73" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#385b73)" />
+      <rect x="85" y="24" width="35" height="35" fill="#ffffff" stroke="#385b73" />
+      <text x="102.5" y="47" fill="#1d1d1d" font-size="21" font-weight="600" text-anchor="middle">Σ</text>
+      <polyline points="121,42 147,42" fill="none" stroke="#385b73" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#385b73)" />
+    </g>
+    <text x="8" y="153" fill="#505050" font-size="14" font-weight="400" text-anchor="start">Add arrivals with the</text>
+    <text x="8" y="173" fill="#505050" font-size="14" font-weight="400" text-anchor="start">same destination state.</text>
+  </g>
+  <polyline points="682,159 698,159" fill="none" stroke="#505050" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#505050)" />
+  <g transform="translate(702 74)">
+    <text x="8" y="27" fill="#1d1d1d" font-size="15" font-weight="650" text-anchor="start">4. Tally electron losses</text>
+    <g transform="translate(27 46)">
+      <rect x="4" y="7" width="145" height="70" fill="#fafafa" stroke="#cecece" />
+      <polyline points="18,8 18,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="32,8 32,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="46,8 46,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="60,8 60,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="74,8 74,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="88,8 88,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="102,8 102,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="116,8 116,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="130,8 130,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="144,8 144,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,21 148,21" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,35 148,35" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,49 148,49" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,63 148,63" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <rect x="47" y="22" width="12" height="12" fill="#875c1b" fill-opacity="0.8" />
+      <rect x="61" y="36" width="12" height="12" fill="#875c1b" fill-opacity="0.52" />
+      <rect x="61" y="50" width="12" height="12" fill="#875c1b" fill-opacity="0.31" />
+      <polyline points="40,12 53,28 67,42 67,56 81,71" fill="none" stroke="#875c1b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#875c1b)" />
+      <text x="100" y="28" fill="#875c1b" font-size="12" font-weight="600" text-anchor="start">e⁻ loss</text>
+    </g>
+    <text x="8" y="153" fill="#505050" font-size="14" font-weight="400" text-anchor="start">Score loss and carry</text>
+    <text x="8" y="173" fill="#505050" font-size="14" font-weight="400" text-anchor="start">residual to other cells.</text>
+  </g>
+</svg>

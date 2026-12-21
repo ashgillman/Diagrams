@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, sans-serif">
+  <title id="title">Anisotropic pencil kernel</title>
+  <desc id="desc">Teaching model · one unit of primary energy release. Start with release. The same primary trace supplies the release cell. Feed a depth layer. Give each layer a share of centreline energy. Scale lateral paths. Integrate density along each of the two sides. Add the lateral bins. Score the loss between the edges of each bin.</desc>
+  <defs>
+    <marker id="1d1d1d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#1d1d1d" />
+    </marker>
+    <marker id="385b73" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#385b73" />
+    </marker>
+    <marker id="875c1b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#875c1b" />
+    </marker>
+    <marker id="6e6e6e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#6e6e6e" />
+    </marker>
+    <marker id="505050" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#505050" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="300" fill="#ffffff" stroke="none" />
+  <text x="12" y="34" fill="#1d1d1d" font-size="22" font-weight="650" text-anchor="start">Anisotropic pencil kernel</text>
+  <text x="12" y="56" fill="#505050" font-size="14" font-weight="400" text-anchor="start">Teaching model · one unit of primary energy release</text>
+  <polyline points="12,74 908,74" fill="none" stroke="#cecece" stroke-width="1" stroke-linejoin="round" />
+  <g transform="translate(12 74)">
+    <text x="8" y="27" fill="#1d1d1d" font-size="15" font-weight="650" text-anchor="start">1. Start with release</text>
+    <g transform="translate(27 46)">
+      <rect x="4" y="7" width="145" height="70" fill="#fafafa" stroke="#cecece" />
+      <rect x="74" y="8" width="74" height="68" fill="#edf0ed" stroke="none" />
+      <polyline points="18,8 18,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="32,8 32,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="46,8 46,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="60,8 60,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="74,8 74,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="88,8 88,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="102,8 102,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="116,8 116,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="130,8 130,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="144,8 144,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,21 148,21" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,35 148,35" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,49 148,49" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,63 148,63" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="67,2 67,71" fill="none" stroke="#1d1d1d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#1d1d1d)" />
+      <circle cx="67" cy="42" r="5" fill="#875c1b" stroke="#875c1b" stroke-width="1.2" />
+      <text x="89" y="45" fill="#1d1d1d" font-size="15" font-weight="700" text-anchor="start">R</text>
+    </g>
+    <text x="8" y="153" fill="#505050" font-size="14" font-weight="400" text-anchor="start">The same primary trace</text>
+    <text x="8" y="173" fill="#505050" font-size="14" font-weight="400" text-anchor="start">supplies the release cell.</text>
+  </g>
+  <polyline points="222,159 238,159" fill="none" stroke="#505050" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#505050)" />
+  <g transform="translate(242 74)">
+    <text x="8" y="27" fill="#1d1d1d" font-size="15" font-weight="650" text-anchor="start">2. Feed a depth layer</text>
+    <g transform="translate(27 46)">
+      <rect x="4" y="7" width="145" height="70" fill="#fafafa" stroke="#cecece" />
+      <polyline points="18,8 18,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="32,8 32,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="46,8 46,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="60,8 60,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="74,8 74,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="88,8 88,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="102,8 102,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="116,8 116,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="130,8 130,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="144,8 144,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,21 148,21" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,35 148,35" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,49 148,49" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,63 148,63" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="67,3 67,71" fill="none" stroke="#1d1d1d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#1d1d1d)" />
+      <rect x="61" y="22" width="12" height="12" fill="#875c1b" fill-opacity="0.8" />
+      <polyline points="72,28 106,28" fill="none" stroke="#875c1b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#875c1b)" />
+      <rect x="61" y="36" width="12" height="12" fill="#875c1b" fill-opacity="0.55" />
+      <polyline points="72,42 106,42" fill="none" stroke="#875c1b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#875c1b)" />
+      <rect x="61" y="50" width="12" height="12" fill="#875c1b" fill-opacity="0.3" />
+      <polyline points="72,56 106,56" fill="none" stroke="#875c1b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#875c1b)" />
+    </g>
+    <text x="8" y="153" fill="#505050" font-size="14" font-weight="400" text-anchor="start">Give each layer a share</text>
+    <text x="8" y="173" fill="#505050" font-size="14" font-weight="400" text-anchor="start">of centreline energy.</text>
+  </g>
+  <polyline points="452,159 468,159" fill="none" stroke="#505050" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#505050)" />
+  <g transform="translate(472 74)">
+    <text x="8" y="27" fill="#1d1d1d" font-size="15" font-weight="650" text-anchor="start">3. Scale lateral paths</text>
+    <g transform="translate(27 46)">
+      <rect x="4" y="7" width="145" height="70" fill="#fafafa" stroke="#cecece" />
+      <rect x="74" y="8" width="74" height="68" fill="#edf0ed" stroke="none" />
+      <polyline points="18,8 18,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="32,8 32,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="46,8 46,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="60,8 60,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="74,8 74,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="88,8 88,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="102,8 102,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="116,8 116,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="130,8 130,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="144,8 144,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,21 148,21" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,35 148,35" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,49 148,49" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,63 148,63" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <rect x="19" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.05" />
+      <rect x="33" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.13" />
+      <rect x="47" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.38" />
+      <rect x="61" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.75" />
+      <rect x="75" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.55" />
+      <rect x="89" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.4" />
+      <rect x="103" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.28" />
+      <rect x="117" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.2" />
+      <polyline points="67,8 67,36" fill="none" stroke="#1d1d1d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#1d1d1d)" />
+      <polyline points="65,52 22,52" fill="none" stroke="#385b73" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#385b73)" />
+      <polyline points="69,52 132,52" fill="none" stroke="#385b73" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#385b73)" />
+      <text x="76" y="72" fill="#505050" font-size="11" font-weight="400" text-anchor="middle">Water  |  lung</text>
+    </g>
+    <text x="8" y="153" fill="#505050" font-size="14" font-weight="400" text-anchor="start">Integrate density along</text>
+    <text x="8" y="173" fill="#505050" font-size="14" font-weight="400" text-anchor="start">each of the two sides.</text>
+  </g>
+  <polyline points="682,159 698,159" fill="none" stroke="#505050" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#505050)" />
+  <g transform="translate(702 74)">
+    <text x="8" y="27" fill="#1d1d1d" font-size="15" font-weight="650" text-anchor="start">4. Add the lateral bins</text>
+    <g transform="translate(27 46)">
+      <rect x="4" y="7" width="145" height="70" fill="#fafafa" stroke="#cecece" />
+      <rect x="74" y="8" width="74" height="68" fill="#edf0ed" stroke="none" />
+      <polyline points="18,8 18,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="32,8 32,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="46,8 46,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="60,8 60,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="74,8 74,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="88,8 88,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="102,8 102,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="116,8 116,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="130,8 130,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="144,8 144,76" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,21 148,21" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,35 148,35" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,49 148,49" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <polyline points="5,63 148,63" fill="none" stroke="#cecece" stroke-width="0.75" stroke-linejoin="round" />
+      <rect x="19" y="8" width="12" height="12" fill="#385b73" fill-opacity="0.05" />
+      <rect x="33" y="8" width="12" height="12" fill="#385b73" fill-opacity="0.15" />
+      <rect x="47" y="8" width="12" height="12" fill="#385b73" fill-opacity="0.4" />
+      <rect x="61" y="8" width="12" height="12" fill="#385b73" fill-opacity="0.85" />
+      <rect x="75" y="8" width="12" height="12" fill="#385b73" fill-opacity="0.59" />
+      <rect x="89" y="8" width="12" height="12" fill="#385b73" fill-opacity="0.44" />
+      <rect x="103" y="8" width="12" height="12" fill="#385b73" fill-opacity="0.3" />
+      <rect x="117" y="8" width="12" height="12" fill="#385b73" fill-opacity="0.19" />
+      <rect x="19" y="22" width="12" height="12" fill="#385b73" fill-opacity="0.044000000000000004" />
+      <rect x="33" y="22" width="12" height="12" fill="#385b73" fill-opacity="0.132" />
+      <rect x="47" y="22" width="12" height="12" fill="#385b73" fill-opacity="0.35200000000000004" />
+      <rect x="61" y="22" width="12" height="12" fill="#385b73" fill-opacity="0.748" />
+      <rect x="75" y="22" width="12" height="12" fill="#385b73" fill-opacity="0.5192" />
+      <rect x="89" y="22" width="12" height="12" fill="#385b73" fill-opacity="0.3872" />
+      <rect x="103" y="22" width="12" height="12" fill="#385b73" fill-opacity="0.264" />
+      <rect x="117" y="22" width="12" height="12" fill="#385b73" fill-opacity="0.16720000000000002" />
+      <rect x="19" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.038000000000000006" />
+      <rect x="33" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.11399999999999999" />
+      <rect x="47" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.30400000000000005" />
+      <rect x="61" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.646" />
+      <rect x="75" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.44839999999999997" />
+      <rect x="89" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.33440000000000003" />
+      <rect x="103" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.22799999999999998" />
+      <rect x="117" y="36" width="12" height="12" fill="#385b73" fill-opacity="0.1444" />
+      <rect x="19" y="50" width="12" height="12" fill="#385b73" fill-opacity="0.032" />
+      <rect x="33" y="50" width="12" height="12" fill="#385b73" fill-opacity="0.096" />
+      <rect x="47" y="50" width="12" height="12" fill="#385b73" fill-opacity="0.256" />
+      <rect x="61" y="50" width="12" height="12" fill="#385b73" fill-opacity="0.544" />
+      <rect x="75" y="50" width="12" height="12" fill="#385b73" fill-opacity="0.3776" />
+      <rect x="89" y="50" width="12" height="12" fill="#385b73" fill-opacity="0.2816" />
+      <rect x="103" y="50" width="12" height="12" fill="#385b73" fill-opacity="0.192" />
+      <rect x="117" y="50" width="12" height="12" fill="#385b73" fill-opacity="0.1216" />
+      <rect x="19" y="64" width="12" height="12" fill="#385b73" fill-opacity="0.026000000000000002" />
+      <rect x="33" y="64" width="12" height="12" fill="#385b73" fill-opacity="0.078" />
+      <rect x="47" y="64" width="12" height="12" fill="#385b73" fill-opacity="0.20800000000000002" />
+      <rect x="61" y="64" width="12" height="12" fill="#385b73" fill-opacity="0.442" />
+      <rect x="75" y="64" width="12" height="12" fill="#385b73" fill-opacity="0.3068" />
+      <rect x="89" y="64" width="12" height="12" fill="#385b73" fill-opacity="0.2288" />
+      <rect x="103" y="64" width="12" height="12" fill="#385b73" fill-opacity="0.156" />
+      <rect x="117" y="64" width="12" height="12" fill="#385b73" fill-opacity="0.0988" />
+      <polyline points="67,4 67,75" fill="none" stroke="#1d1d1d" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 4" />
+    </g>
+    <text x="8" y="153" fill="#505050" font-size="14" font-weight="400" text-anchor="start">Score the loss between</text>
+    <text x="8" y="173" fill="#505050" font-size="14" font-weight="400" text-anchor="start">the edges of each bin.</text>
+  </g>
+</svg>
