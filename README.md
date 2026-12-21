@@ -12,12 +12,12 @@ GitHub Pages can serve this directory directly from the root of `main` with no b
 
 ## Photon quantities
 
-[Photon quantities in one Compton history](./physics/fundamentals/photon-quantities/) compares five energy balances for a fixed scoring volume.
-The PowerPoint has a title slide and one slide per balance, with editable particle tracks, labels and equations.
+[Terminology in Photon Energy Transfer](./physics/fundamentals/photon-quantities/compton-accounting.html) illustrates fluence, energy fluence and five Compton energy balances.
+The interactive walkthrough originated in the Library’s `projects/TEAP/5.1.2/compton-accounting.html`.
 
-[Terminology in Photon Energy Transfer](./physics/fundamentals/photon-quantities/compton-accounting.html) adds fluence and energy fluence to the compact walkthrough imported from the Library’s `projects/TEAP/5.1.2/compton-accounting.html`.
-
-Regenerate the interactive page and SVG with `python3 physics/fundamentals/photon-quantities/regenerate-compton.py`.
+The five Compton balances are also available as [PowerPoint](./physics/fundamentals/photon-quantities/photon-quantities.pptx), [SVG](./physics/fundamentals/photon-quantities/05-compton-accounting.svg) and [PNG](./physics/fundamentals/photon-quantities/05-compton-accounting.png).
+The PowerPoint has editable particle tracks, labels and equations.
+Regenerate the SVG with `python3 physics/fundamentals/photon-quantities/regenerate-compton.py`.
 The same command exports the PNG when ImageMagick is installed.
 Run `node scripts/export-photon-quantities.mjs` to rebuild the PowerPoint from the same track geometry using Python 3 and `@oai/artifact-tool`.
 With the Codex bundled dependencies, set `RUNTIME_NODE_MODULES` to the bundled packages path.

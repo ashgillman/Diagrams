@@ -1,6 +1,6 @@
-"""Generate the offline Compton diagram and its static exports.
+"""Generate the static Compton diagram exports.
 
-Run without arguments to write the HTML and SVG alongside this script.
+Run without arguments to write the SVG alongside this script.
 ImageMagick, when available, also writes a 2× PNG.
 The PowerPoint builder consumes the same track geometry via --scene-json.
 """
@@ -261,98 +261,6 @@ def write_static():
         )
 
 
-def html_notation(value):
-    return notation(value, lambda sub: f"<sub>{escape(sub)}</sub>")
-
-
-def write_interactive():
-    buttons = "\n".join(
-        f'<button type="button" aria-controls="case-{i}" '
-        f'aria-pressed="{str(i == 0).lower()}">{escape(view["name"])}</button>'
-        for i, view in enumerate(VIEWS)
-    )
-    panels = []
-    for i, view in enumerate(VIEWS):
-        if i == 4:
-            mass_note = (
-                f'Specific energy for this history is {html_notation(SPECIFIC_ENERGY)}. '
-                f'Volume-mean absorbed dose is {html_notation(MEAN_DOSE)}, with angle brackets denoting the mean.'
-            )
-        else:
-            mass_note = "Divide the contribution by the mass <i>m</i> of <i>V</i> to express it per unit mass."
-        explanation = view["detail"]
-        if "expansion" in view:
-            explanation = f'{view["name"]} stands for {view["expansion"].lower()}. {explanation}'
-        panels.append(
-            f'<section id="case-{i}"{" hidden" if i else ""} aria-label="{escape(view["name"])}">\n'
-            f'{svg(svg_layers(compton(i)), view["name"] + " particle tracks", WIDTH, HEIGHT)}\n'
-            f'<div class="balance"><strong>{html_notation(view["balance"])}</strong>\n'
-            f'<p>{html_notation(explanation)}</p>\n'
-            f'<p class="note">{mass_note}</p></div>\n</section>'
-        )
-
-    html = """<!doctype html>
-<html lang="en-AU">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Compare five photon energy balances for one Compton interaction in a fixed scoring volume.">
-<title>Photon quantities in one Compton history</title>
-<style>
-:root{color-scheme:light;color:#172c42;background:#fff;font:17px/1.5 system-ui,sans-serif}
-body{max-width:900px;margin:32px auto;padding:0 20px 24px}
-a{color:#15588b;text-underline-offset:.15em}
-h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.12;margin:22px 0 .3em}
-nav, .note, footer{font-size:.88rem;color:#465d70}
-p{margin:.6em 0}
-.controls{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
-button{font:inherit;padding:7px 13px;background:white;border:1px solid #8395a3;
-       border-radius:5px;color:inherit;cursor:pointer}
-button[aria-pressed=true]{background:#15588b;color:white;border-color:#15588b}
-button:focus-visible,a:focus-visible{outline:2px solid #15588b;outline-offset:3px}
-section{max-width:800px}
-section svg{width:100%;height:auto;display:block}
-.balance{border-left:3px solid #15588b;background:#f3f7fa;padding:12px 16px}
-.balance strong{font-size:clamp(1.22rem,4.5vw,1.6rem);line-height:1.4}
-footer{border-top:1px solid #cbd6de;margin-top:22px;padding-top:10px}
-.downloads a{margin-right:1em}
-</style>
-</head>
-<body>
-<main>
-<nav aria-label="Diagrams"><a href="../../../">← Diagrams</a></nav>
-<h1>Photon quantities in one Compton history</h1>
-<p>Compare what each quantity counts for the same photon interaction in scoring volume <i>V</i>.</p>
-<div class="controls" role="group" aria-label="Energy balance">
-""" + buttons + "\n</div>\n" + "\n".join(panels) + f"""
-<noscript><p><a href="./05-compton-accounting.svg">See all five views in the static figure.</a></p></noscript>
-<footer>
-<p>{ASSUMPTIONS}</p>
-<p>Definitions in <a href="{JOURNAL}">ICRU Report 85a, § 5</a> and <a href="{AAPM}">AAPM Report 85, § III.A</a>.</p>
-<p class="downloads">Downloads
-<a href="./photon-quantities.pptx" download>PowerPoint</a>
-<a href="./05-compton-accounting.svg" download>SVG</a>
-<a href="./05-compton-accounting.png" download>PNG</a></p>
-</footer>
-</main>
-<script>
-const buttons = [...document.querySelectorAll(".controls button")];
-for (const button of buttons) {{
-  button.addEventListener("click", () => {{
-    for (const other of buttons) {{
-      const active = other === button;
-      other.setAttribute("aria-pressed", String(active));
-      document.getElementById(other.getAttribute("aria-controls")).hidden = !active;
-    }}
-  }});
-}}
-</script>
-</body>
-</html>
-"""
-    (ROOT / "index.html").write_text(html, encoding="utf-8")
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scene-json", action="store_true", help="print the shared PowerPoint scene")
@@ -367,4 +275,3 @@ if __name__ == "__main__":
         }))
     else:
         write_static()
-        write_interactive()
