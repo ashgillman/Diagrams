@@ -24,8 +24,9 @@
     <section class="workbench" aria-label="Transport comparison">
       <div class="toolbar">
         <label>Phantom <select id="phantom"><option value="edge">Lung-like insert</option><option value="slab">Lung-like slab</option><option value="water">Water</option><option value="bone">Bone-like insert</option></select></label>
-        <label>Delivery <select id="delivery"><option value="modulated">Four modulated apertures</option><option value="open">Open field</option><option value="narrow">One beamlet</option></select></label>
-        <label>Field shown <select id="scope"><option value="field">All beamlets</option><option value="single">Selected beamlet only</option></select></label>
+        <label>Delivery <select id="delivery"><option value="modulated">Four modulated apertures</option><option value="open" selected>Open field</option><option value="narrow">One beamlet</option></select></label>
+        <label>Field shown <select id="scope"><option value="field">All beamlets</option><option value="single" selected>Selected beamlet only</option></select></label>
+        <label>Selected beamlet <select id="beam-select-top"></select></label>
       </div>
       <div class="timeline" aria-label="Calculation stages">
         <button data-phase="0" type="button">Incident field</button>

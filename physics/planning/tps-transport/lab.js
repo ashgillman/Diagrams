@@ -49,15 +49,17 @@ const loadOptions = (select, entries) => {
   select.replaceChildren(...entries.map(([value, label]) => new Option(label, value)));
 };
 const beamOptions = Array.from({ length: BEAMLETS }, (_, i) => [i, i + 1]);
-loadOptions(el('beam-select'), beamOptions);
-el('beam-select').value = 5;
+const beamSelect = el('beam-select');
+const topBeamSelect = el('beam-select-top');
+for (const select of [beamSelect, topBeamSelect]) loadOptions(select, beamOptions);
+beamSelect.value = 5;
 const sides = [
   { id: 'left', color: colors.a, select: el('method-left'), canvas: el('map-left'), caption: el('caption-left') },
   { id: 'right', color: colors.b, select: el('method-right'), canvas: el('map-right'), caption: el('caption-right') },
 ];
 for (const side of sides) loadOptions(side.select, Object.entries(METHODS));
-sides[0].select.value = 'anisotropic';
-sides[1].select.value = 'discrete';
+sides[0].select.value = 'pencil';
+sides[1].select.value = 'cone';
 
 const beamButtons = beamOptions.map(([beam, label]) => {
   const button = document.createElement('button');
@@ -69,7 +71,7 @@ const beamButtons = beamOptions.map(([beam, label]) => {
 });
 
 function selectBeam(beam) {
-  el('beam-select').value = beam;
+  beamSelect.value = beam;
   pixel = undefined;
   redraw();
 }
@@ -380,7 +382,8 @@ const walkthrough = createWalkthrough(physics, {
 
 function redraw() {
   const med = phantoms.get(el('phantom').value);
-  const beam = Number(el('beam-select').value);
+  const beam = Number(beamSelect.value);
+  topBeamSelect.value = beam;
   const depth = Number(el('depth').value);
   const scope = values => el('scope').value === 'single' ? values.map((value, i) => i === beam ? value : 0) : values;
   const options = { histories: Number(el('histories').value), seed };
@@ -507,7 +510,9 @@ phases.forEach(button => button.addEventListener('click', () => {
   redraw();
 }));
 el('delivery').addEventListener('change', () => { buildApertures(); redraw(); });
-el('beam-select').addEventListener('change', event => selectBeam(Number(event.target.value)));
+for (const select of [beamSelect, topBeamSelect]) {
+  select.addEventListener('change', event => selectBeam(Number(event.target.value)));
+}
 el('histories').addEventListener('change', () => { resetSamplingCache(); redraw(); });
 el('seed').addEventListener('click', () => { seed++; resetSamplingCache(); redraw(); });
 for (const control of [el('phantom'), el('scope'), el('primary-map'), ...sides.map(side => side.select)]) control.addEventListener('change', redraw);
@@ -522,7 +527,7 @@ for (const { canvas } of sides) {
     el('depth').value = row;
     if (phase === 2) {
       const beam = Math.floor((col - physics.beamletStart(0)) / WIDTH);
-      if (beam >= 0 && beam < BEAMLETS) el('beam-select').value = beam;
+      if (beam >= 0 && beam < BEAMLETS) beamSelect.value = beam;
     }
     redraw();
   });
